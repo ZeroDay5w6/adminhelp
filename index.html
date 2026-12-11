@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Системное администрирование, компьютерная помощь и геоинформационные решения в Якутске.">
+  <title>NULL FORGE — IT & GIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#111827;--muted:#667085;--blue:#2563eb;--cyan:#38bdf8;--line:#e6eaf0;--paper:#f4f6fa;--white:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
+    a{color:inherit;text-decoration:none}.shell{max-width:1160px;margin:auto;padding:0 26px}
+    .top{background:#101827;color:#fff;min-height:76px;display:flex;align-items:center;position:relative;z-index:5}
+    .nav{display:flex;align-items:center;justify-content:space-between;width:100%;gap:24px}.brand{font:800 21px Manrope,sans-serif;letter-spacing:.13em}.brand span{color:#60a5fa}
+    .navlinks{display:flex;gap:28px;color:#cbd5e1;font-size:13px}.navlinks a:hover{color:white}
+    .lang-wrap{position:relative}.lang-btn{background:#202c40;color:#fff;border:1px solid #3a4960;padding:10px 13px;border-radius:12px;cursor:pointer;font:600 13px "DM Sans"}
+    .lang-menu{display:none;position:absolute;right:0;top:48px;background:white;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:7px;min-width:190px;box-shadow:0 16px 40px #0f172a24}
+    .lang-menu.open{display:block}.lang-option{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;background:white;border-radius:9px;text-align:left;cursor:pointer;font:500 13px "DM Sans"}.lang-option:hover{background:#f1f5f9}
+    .flag{display:inline-block;flex:0 0 24px;width:24px;height:16px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px #00000018}
+    .hero{background:#101827;color:white;overflow:hidden;position:relative;padding:82px 0 94px}
+    .hero:before{content:"";position:absolute;width:570px;height:570px;border-radius:50%;right:-110px;top:-210px;background:radial-gradient(circle,#2563eb55,transparent 68%);pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;position:relative}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#93c5fd;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:700}
+    .dot{width:7px;height:7px;background:#38bdf8;border-radius:50%;box-shadow:0 0 0 5px #38bdf81c}
+    h1,h2,h3{font-family:Manrope,sans-serif}h1{font-size:clamp(42px,6vw,68px);line-height:1.04;letter-spacing:-.055em;margin:22px 0}
+    h1 em{font-style:normal;color:#60a5fa}.lead{max-width:590px;color:#c1ccdc;font-size:17px;line-height:1.75}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;padding:14px 19px;border-radius:12px;font-weight:700;font-size:14px;border:1px solid transparent;cursor:pointer;transition:.2s}
+    .btn-primary{background:#3b82f6;color:white;box-shadow:0 10px 24px #2563eb35}.btn-primary:hover{background:#2563eb;transform:translateY(-1px)}
+    .btn-ghost{border-color:#43516a;color:white;background:#ffffff08}.btn-ghost:hover{background:#ffffff14}
+    .terminal{background:#172337;border:1px solid #34445e;border-radius:18px;padding:22px;box-shadow:0 28px 70px #0005;transform:rotate(1deg)}
+    .term-head{display:flex;gap:7px;margin-bottom:23px}.term-head i{width:8px;height:8px;border-radius:50%;background:#64748b}.term-label{margin-left:auto;color:#8da0ba;font-size:10px;letter-spacing:.13em}
+    .code{font:12px/2.1 ui-monospace,SFMono-Regular,Consolas,monospace;color:#c4d2e5}.code .green{color:#86efac}.code .blue{color:#7dd3fc}.code .dim{color:#8193ac}
+    .terminal-foot{border-top:1px solid #34445e;margin-top:18px;padding-top:14px;display:flex;justify-content:space-between;color:#91a2ba;font-size:10px}
+    section{padding:82px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:32px}.kicker{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    h2{font-size:clamp(30px,4vw,42px);letter-spacing:-.045em;margin:10px 0 0}.section-note{max-width:390px;color:var(--muted);line-height:1.65;font-size:14px}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.service{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;min-height:172px;transition:.2s}
+    .service:hover{transform:translateY(-3px);border-color:#b9cdfa;box-shadow:0 15px 35px #0f172a0b}.service-icon{width:39px;height:39px;border-radius:12px;background:#eff6ff;color:#2563eb;display:grid;place-items:center;font-size:18px;margin-bottom:17px}
+    .service h3{font-size:16px;margin:0 0 8px}.service p{font-size:13px;line-height:1.6;color:var(--muted);margin:0}
+    .about{background:#eaf0f8}.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}
+    .about-mark{background:#111c2e;border-radius:22px;min-height:270px;padding:30px;color:white;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+    .about-mark:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #5b8ee855;border-radius:50%;right:-60px;bottom:-100px;box-shadow:0 0 0 25px #5b8ee811,0 0 0 50px #5b8ee809}
+    .about-mark strong{font:800 34px Manrope;letter-spacing:.08em}.about-mark small{color:#9db0ca;letter-spacing:.12em;text-transform:uppercase;font-size:10px}
+    .about-copy p{color:#526075;line-height:1.8;font-size:15px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chip{padding:8px 11px;background:white;border:1px solid #dce4ef;border-radius:99px;color:#42516a;font-size:11px;font-weight:600}
+    .request{background:#101827;color:white}.request .section-note{color:#aab8cb}.request .kicker{color:#7dd3fc}
+    .form-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:55px;align-items:start}.contact-card{background:#18263a;border:1px solid #34445e;border-radius:18px;padding:24px}
+    .contact-card h3{margin:0 0 10px;font-size:19px}.contact-card p{color:#aebbd0;font-size:13px;line-height:1.7}.mail{color:#93c5fd;font-size:14px;font-weight:700;word-break:break-word}
+    form{background:white;color:var(--ink);border-radius:20px;padding:28px}.form-title{font:800 22px Manrope;margin:0 0 7px}.form-sub{color:var(--muted);font-size:13px;margin:0 0 22px}
+    .field-label{font-size:12px;font-weight:700;display:block;margin:18px 0 10px}.checks{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .check{display:flex;gap:9px;align-items:flex-start;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:12px;line-height:1.4;cursor:pointer}.check:has(input:checked){border-color:#93b4f8;background:#f2f7ff}.check input{accent-color:#2563eb;margin:1px 0 0}
+    input[type=text],input[type=email],input[type=tel],textarea{width:100%;border:1px solid #dce2eb;border-radius:10px;padding:12px 13px;font:13px "DM Sans";outline:none;background:#fff}
+    input:focus,textarea:focus{border-color:#5b8df0;box-shadow:0 0 0 3px #2563eb14}textarea{min-height:115px;resize:vertical}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.privacy{font-size:10px;color:#8792a3;line-height:1.5;margin:12px 0 16px}
+    .submit{width:100%;border:0}.status{display:none;margin-top:13px;padding:12px;border-radius:10px;font-size:12px;line-height:1.5}.status.show{display:block}.status.error{background:#fff1f2;color:#9f1239}.status.info{background:#eff6ff;color:#1d4ed8}
+    footer{background:#0b1220;color:#9aa9bd;padding:27px 0;font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot strong{color:white;letter-spacing:.13em}
+
+    .welcome{position:fixed;inset:0;z-index:20;background:#0b1220f2;display:grid;place-items:center;padding:22px;backdrop-filter:blur(12px)}
+    .welcome.hidden{display:none}.welcome-panel{width:min(560px,100%);background:#fff;border-radius:24px;padding:34px;box-shadow:0 30px 90px #0008}
+    .welcome-brand{font:800 21px Manrope;letter-spacing:.13em}.welcome-brand span{color:#2563eb}.welcome-kicker{font-size:10px;letter-spacing:.17em;color:#718096;font-weight:800;margin:8px 0 25px}
+    .welcome-panel h2{font-size:25px;margin:0 0 7px}.welcome-sub{font-size:12px;color:#7a8798;margin:0 0 22px}
+    .welcome-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.welcome-option{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:11px;align-items:center;text-align:left;background:#f8fafc;border:1px solid #e4e9f1;border-radius:13px;padding:13px;cursor:pointer;font:700 13px "DM Sans"}
+    .welcome-option:hover{border-color:#7ba5f5;background:#f0f6ff}.welcome-option img{grid-row:1/3;width:30px;height:20px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px #00000018;display:block}
+    .welcome-option small{font-size:10px;color:#8792a3;font-weight:400;margin-top:3px}
+    
+\n    @media(max-width:850px){.navlinks{display:none}.hero-grid,.about-grid,.form-layout{grid-template-columns:1fr;gap:34px}.terminal{max-width:560px}.services{grid-template-columns:repeat(2,1fr)}.about-mark{min-height:210px}}
+    @media(max-width:560px){.shell{padding:0 18px}.hero{padding:62px 0 70px}section{padding:62px 0}.services{grid-template-columns:1fr}.section-head{display:block}.section-note{margin-top:15px}.checks,.two{grid-template-columns:1fr}form{padding:21px}.foot{display:block;line-height:2}.brand{font-size:18px}}
+
+    /* Responsive refinement: phones, tablets, touch screens and wide displays */
+    html{scroll-padding-top:84px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    body{min-width:320px;overflow-x:hidden}
+    img,svg,video{max-width:100%;height:auto}
+    button,input,textarea,select{font:inherit}
+    button,a,input,label{-webkit-tap-highlight-color:transparent}
+    a,button,label{touch-action:manipulation}
+    .shell{width:min(100%,1212px)}
+    .top{padding-top:env(safe-area-inset-top)}
+    .top .shell{padding-top:10px;padding-bottom:10px}
+    .nav{min-width:0}
+    .brand{white-space:nowrap}
+    .navlinks{align-items:center;flex-wrap:wrap}
+    .lang-btn,.btn,.lang-option,.welcome-option{min-height:44px}
+    .hero-grid>*{min-width:0}
+    .terminal{max-width:100%;min-width:0;transform:none}
+    .code{overflow-wrap:anywhere;white-space:normal}
+    .section-head>*{min-width:0}
+    .service{min-width:0;overflow-wrap:anywhere}
+    .about-grid>* ,.form-layout>*{min-width:0}
+    form{min-width:0}
+    input[type=text],input[type=email],input[type=tel],textarea{min-width:0;max-width:100%}
+    .check{min-width:0;overflow-wrap:anywhere}
+    .check span{min-width:0}
+    .welcome{padding: max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow-y:auto}
+    .welcome-panel{max-height:calc(100dvh - 32px);overflow-y:auto}
+    footer{padding-bottom:max(27px,env(safe-area-inset-bottom))}
+    :focus-visible{outline:3px solid #60a5fa;outline-offset:3px}
+    @media(min-width:1440px){
+      .shell{max-width:1240px}
+      .hero{padding:100px 0 112px}
+      section{padding:94px 0}
+      .hero-grid{gap:76px}
+      .services{gap:18px}
+    }
+    @media(max-width:1024px){
+      .shell{padding-left:24px;padding-right:24px}
+      .nav{gap:16px}
+      .navlinks{gap:16px;font-size:12px}
+      .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);gap:32px}
+      .about-grid{gap:40px}
+      .form-layout{gap:32px}
+      .terminal{padding:19px}
+      .code{font-size:11px}
+    }
+    @media(max-width:850px){
+      .top{min-height:68px}
+      .navlinks{display:none}
+      .hero-grid,.about-grid,.form-layout{grid-template-columns:minmax(0,1fr);gap:30px}
+      .hero{padding:68px 0 76px}
+      .hero-copy{max-width:720px}
+      .lead{max-width:680px}
+      .terminal{width:100%;max-width:680px}
+      .about-mark{min-height:190px}
+      .contact-card{order:2}
+      .form-layout form{order:1}
+      .services{grid-template-columns:repeat(2,minmax(0,1fr))}
+      section{padding:70px 0}
+    }
+    @media(max-width:600px){
+      .shell{padding-left:18px;padding-right:18px}
+      .top .shell{padding-top:8px;padding-bottom:8px}
+      .top{min-height:62px}
+      .brand{font-size:17px;letter-spacing:.1em}
+      .lang-btn{padding:9px 10px;font-size:12px;max-width:164px;white-space:nowrap}
+      .lang-menu{top:calc(100% + 8px);min-width:180px;max-width:calc(100vw - 36px)}
+      .hero{padding:54px 0 62px}
+      h1{font-size:clamp(36px,10.5vw,52px);line-height:1.06;margin:18px 0}
+      .lead{font-size:15px;line-height:1.65}
+      .eyebrow{font-size:9px;letter-spacing:.13em}
+      .actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:24px}
+      .actions .btn{width:100%;min-height:48px}
+      .terminal{padding:16px;border-radius:15px}
+      .term-head{margin-bottom:15px}
+      .code{font-size:10px;line-height:1.9;overflow-wrap:anywhere}
+      .terminal-foot{font-size:9px;gap:12px;flex-wrap:wrap}
+      section{padding:56px 0}
+      .section-head{display:block;margin-bottom:24px}
+      h2{font-size:clamp(27px,8vw,35px);line-height:1.12}
+      .section-note{font-size:13px;margin-top:12px}
+      .services{grid-template-columns:minmax(0,1fr);gap:11px}
+      .service{padding:19px;min-height:0}
+      .service-icon{margin-bottom:12px}
+      .about-grid{gap:22px}
+      .about-mark{min-height:170px;padding:23px}
+      .about-mark strong{font-size:28px}
+      .about-copy p{font-size:14px;line-height:1.7}
+      .chips{gap:7px;margin-top:17px}
+      .chip{font-size:10px;padding:7px 9px}
+      .form-layout{gap:18px}
+      form{padding:20px 16px;border-radius:16px}
+      .form-title{font-size:20px}
+      .checks,.two{grid-template-columns:minmax(0,1fr)}
+      .check{padding:12px;font-size:13px;min-height:44px}
+      .field-label{font-size:13px;margin:17px 0 9px}
+      input[type=text],input[type=email],input[type=tel],textarea{font-size:16px;padding:13px 12px}
+      textarea{min-height:130px}
+      .submit{min-height:49px}
+      .contact-card{padding:20px}
+      .contact-card h3{font-size:18px}
+      .mail{font-size:13px}
+      .foot{display:flex;flex-direction:column;align-items:flex-start;gap:7px;line-height:1.7}
+      .welcome{place-items:center}
+      .welcome-panel{padding:25px 19px;border-radius:19px}
+      .welcome-panel h2{font-size:23px}
+      .welcome-kicker{margin-bottom:19px}
+      .welcome-options{grid-template-columns:minmax(0,1fr);gap:8px}
+      .welcome-option{padding:12px;min-height:58px}
+    }
+    @media(max-width:360px){
+      .shell{padding-left:14px;padding-right:14px}
+      .brand{font-size:15px}
+      .lang-btn{font-size:11px;padding:8px}
+      .hero{padding-top:46px}
+      h1{font-size:35px}
+      .terminal{padding:13px}
+      .code{font-size:9px}
+      form{padding:18px 13px}
+    }
+    @media(orientation:landscape) and (max-height:520px) and (max-width:950px){
+      .hero{padding:38px 0 44px}
+      .hero-grid{grid-template-columns:minmax(0,1fr) minmax(260px,.9fr);gap:24px}
+      h1{font-size:clamp(32px,5vw,46px);margin:12px 0}
+      .lead{font-size:13px}
+      .actions{margin-top:16px}
+      .terminal{padding:13px}
+      .welcome-panel{max-height:calc(100dvh - 20px);padding:20px}
+      .welcome-options{grid-template-columns:1fr 1fr}
+    }
+    @media(hover:none){
+      .service:hover,.btn-primary:hover{transform:none;box-shadow:none}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+  <div class="welcome-panel">
+    <div class="welcome-brand">NULL<span> FORGE</span></div>
+    <p class="welcome-kicker">IT · SYSTEM ADMINISTRATION · GIS</p>
+    <h2 id="welcomeTitle">Выберите язык / Choose your language</h2>
+    <p class="welcome-sub">Сайты тылы тал / Choisissez votre langue</p>
+    <div class="welcome-options">
+      <button class="welcome-option" data-lang="sah"><img src="sakha-flag.svg" alt=""><span>Саха тыла</span><small>Саха Өрөспүүбүлүкэтэ</small></button>
+      <button class="welcome-option" data-lang="ru"><img src="ru-flag.svg" alt=""><span>Русский</span><small>Русский язык</small></button>
+      <button class="welcome-option" data-lang="en"><img src="uk-flag.svg" alt=""><span>English</span><small>English language</small></button>
+      <button class="welcome-option" data-lang="fr"><img src="fr-flag.svg" alt=""><span>Le français</span><small>Langue française</small></button>
+    </div>
+  </div>
+</div>
+\n<header class="top">
+  <div class="shell nav">
+    <a class="brand" href="#home">NULL<span> FORGE</span></a>
+    <nav class="navlinks"><a href="#services" data-i="navServices">Услуги</a><a href="#about" data-i="navAbout">Обо мне</a><a href="#request" data-i="navRequest">Заявка</a></nav>
+    <div class="lang-wrap">
+      <button class="lang-btn" id="langBtn" aria-expanded="false">🌐 Русский ▾</button>
+      <div class="lang-menu" id="langMenu">
+        <button class="lang-option" data-lang="sah"><img class="flag" src="sakha-flag.svg" alt=""> Саха тыла</button>
+        <button class="lang-option" data-lang="ru"><img class="flag" src="ru-flag.svg" alt=""> Русский</button>
+        <button class="lang-option" data-lang="en"><img class="flag" src="uk-flag.svg" alt=""> English</button>
+        <button class="lang-option" data-lang="fr"><img class="flag" src="fr-flag.svg" alt=""> Le français</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="hero" id="home"><div class="shell hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span><span data-i="eyebrow">IT-ПОДДЕРЖКА · СЕТИ · ГИС</span></div>
+      <h1 data-html="heroTitle">Технологии должны<br><em>работать.</em></h1>
+      <p class="lead" data-i="heroLead">Помогаю решать технические задачи: от настройки компьютера и локальной сети до создания интерактивных карт и анализа пространственных данных.</p>
+      <div class="actions"><a class="btn btn-primary" href="#request" data-i="heroCta">Оставить заявку <span>↗</span></a><a class="btn btn-ghost" href="#services" data-i="heroMore">Посмотреть услуги</a></div>
+    </div>
+    <div class="terminal" aria-label="Техническая иллюстрация">
+      <div class="term-head"><i></i><i></i><i></i><span class="term-label">SYSTEM STATUS</span></div>
+      <div class="code"><div><span class="dim">$</span> <span class="blue">whoami</span></div><div class="green">null_forge / IT & GIS specialist</div><div><span class="dim">$</span> <span class="blue">services --list</span></div><div>01&nbsp; network_design <span class="green">[ready]</span></div><div>02&nbsp; system_support <span class="green">[ready]</span></div><div>03&nbsp; computer_repair <span class="green">[ready]</span></div><div>04&nbsp; geospatial_analysis <span class="green">[ready]</span></div><div>05&nbsp; web_mapping <span class="green">[ready]</span></div><div><span class="dim">$</span> <span class="blue">status</span> <span class="green">● available for requests</span></div></div>
+      <div class="terminal-foot"><span>YAKUTSK · RUSSIA</span><span>BUILD / FIX / MAP</span></div>
+    </div>
+  </div></div>
+
+  <section id="services"><div class="shell">
+    <div class="section-head"><div><div class="kicker" data-i="servicesKicker">ЧЕМ МОГУ ПОМОЧЬ</div><h2 data-i="servicesTitle">Технические услуги</h2></div><p class="section-note" data-i="servicesNote">От разовой компьютерной помощи до комплексных сетевых и геоинформационных задач.</p></div>
+    <div class="services" id="serviceCards"></div>
+  </div></section>
+
+  <section class="about" id="about"><div class="shell about-grid">
+    <div class="about-mark"><small data-i="aboutLabel">ПРОФЕССИОНАЛЬНЫЙ ПРОФИЛЬ</small><strong>IT<span style="color:#60a5fa"> × </span>GIS</strong><small>TECHNICAL SUPPORT / GEOINFORMATION</small></div>
+    <div class="about-copy"><div class="kicker" data-i="aboutKicker">ОБО МНЕ</div><h2 data-i="aboutTitle">Практичный подход к технологиям</h2>
+      <p data-i="aboutText">Я работаю инженером медицинской техники в Якутском республиканском онкологическом диспансере. Вне основной работы развиваю частную практику в сфере системного администрирования, компьютерной помощи и геоинформационных технологий.</p>
+      <p data-i="aboutText2">Подхожу к задачам последовательно: разобраться в причине, предложить понятное решение и объяснить результат. Также открыт к нестандартным задачам и новым направлениям.</p>
+      <div class="chips"><span class="chip">IT Support</span><span class="chip">LAN / Networking</span><span class="chip">PC Hardware</span><span class="chip">QGIS</span><span class="chip">Web GIS</span><span class="chip">Spatial Analysis</span></div>
+    </div>
+  </div></section>
+
+  <section class="request" id="request"><div class="shell">
+    <div class="section-head"><div><div class="kicker" data-i="requestKicker">ЕСТЬ ЗАДАЧА?</div><h2 data-i="requestTitle">Расскажите, что нужно сделать</h2></div><p class="section-note" data-i="requestNote">Выберите одну или несколько услуг, опишите задачу и оставьте удобный способ связи. Я получу заявку на электронную почту.</p></div>
+    <div class="form-layout">
+      <div class="contact-card"><h3 data-i="directTitle">Связь по заявкам</h3><p data-i="directText">Заявки с сайта направляются на рабочую почту для обращений. Не отправляйте через форму пароли, медицинские данные или другую конфиденциальную информацию.</p><div class="mail">nullforge56@proton.me</div><p data-i="directLocation">📍 Якутск, Республика Саха (Якутия)</p></div>
+      <form id="requestForm" action="https://formsubmit.co/nullforge56@proton.me" method="POST">
+        <h3 class="form-title" data-i="formTitle">Новая заявка</h3><p class="form-sub" data-i="formSub">Поля со звёздочкой обязательны.</p>
+        <label class="field-label" data-i="chooseServices">Выберите услуги *</label><div class="checks" id="serviceChecks"></div>
+        <label class="field-label" for="description" data-i="describe">Опишите задачу *</label><textarea id="description" name="Описание задачи" required minlength="10" data-placeholder="Например: нужно настроить домашнюю сеть Wi-Fi и подключить принтер..."></textarea>
+        <div class="two"><div><label class="field-label" for="clientName" data-i="yourName">Ваше имя *</label><input id="clientName" name="Имя" type="text" required maxlength="100" autocomplete="name" data-placeholder="Как к вам обращаться?"></div><div><label class="field-label" for="clientContact" data-i="yourContact">Телефон / Email / Telegram *</label><input id="clientContact" name="Контакт для связи" type="text" required maxlength="150" data-placeholder="Как с вами связаться?"></div></div>
+        <input type="hidden" name="Выбранные услуги" id="selectedServices">
+        <input type="hidden" name="_subject" value="Новая заявка с сайта NULL FORGE">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="true">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <p class="privacy" data-i="privacy">Нажимая кнопку, вы соглашаетесь на использование указанных контактных данных исключительно для ответа на вашу заявку.</p>
+        <button class="btn btn-primary submit" type="submit" data-i="submit">Отправить заявку ↗</button>
+        <div class="status" id="formStatus" role="status"></div>
+      </form>
+    </div>
+  </div></section>
+</main>
+<footer><div class="shell foot"><strong>NULL FORGE</strong><span data-i="footerLine">Системное администрирование · Компьютерная помощь · GIS</span><span>© <span id="year"></span> NULL FORGE</span></div></footer>
+<script>
+const serviceData = [
+ {icon:"⌘",key:"lan",title:{ru:"Проектирование ЛВС",en:"LAN design",fr:"Conception de réseau local",sah:"Локальнай ситимэни бырайыы"},desc:{ru:"Планирование структуры сети, оборудования, сегментации и подключения.",en:"Planning network topology, equipment, segmentation and connectivity.",fr:"Planification de la topologie, des équipements et des connexions.",sah:"Ситим структуратыгар, төхөөрөмжолорго уонна холбонууга көмө."}},
+ {icon:"▣",key:"software",title:{ru:"Установка ПО",en:"Software installation",fr:"Installation de logiciels",sah:"Программаны туруоруу"},desc:{ru:"Установка, настройка и обновление операционных систем и программ.",en:"Installation, configuration and updates for operating systems and apps.",fr:"Installation, configuration et mise à jour des systèmes et applications.",sah:"Операционнай ситимнэрин уонна программалары туруоруу, настройкалааһын."}},
+ {icon:"⌁",key:"help",title:{ru:"Компьютерная помощь",en:"Computer support",fr:"Assistance informatique",sah:"Компьютер көмөтө"},desc:{ru:"Диагностика, настройка и решение повседневных проблем с компьютером.",en:"Diagnostics, configuration and troubleshooting for everyday computer issues.",fr:"Diagnostic, configuration et résolution des problèmes informatiques.",sah:"Компьютер быраабылаларын көрүү, настройкалааһын уонна көннөрүү."}},
+ {icon:"⚙",key:"repair",title:{ru:"Ремонт ПК",en:"PC repair",fr:"Réparation de PC",sah:"Компьютеры көннөрүү"},desc:{ru:"Поиск неисправностей, обслуживание и помощь с комплектующими.",en:"Fault finding, maintenance and component-related assistance.",fr:"Recherche de pannes, maintenance et aide sur les composants.",sah:"Туох буоларын булуу, көрүү уонна комплектующайдарга көмө."}},
+ {icon:"▯",key:"phone",title:{ru:"Помощь со смартфоном",en:"Smartphone support",fr:"Assistance smartphone",sah:"Смартфон көмөтө"},desc:{ru:"Настройка смартфона, приложений, переноса данных и подключений.",en:"Phone, app, data-transfer and connectivity setup.",fr:"Configuration du téléphone, des applications et du transfert de données.",sah:"Смартфон, приложениелар уонна дааннайдары көһөрүү настройкатыгар көмө."}},
+ {icon:"⌖",key:"gis",title:{ru:"ГИС и картография",en:"GIS & cartography",fr:"SIG et cartographie",sah:"ГИС уонна картография"},desc:{ru:"Работа с геоданными, тематическими картами и картографическими материалами.",en:"Geospatial data, thematic maps and cartographic materials.",fr:"Données géographiques, cartes thématiques et supports cartographiques.",sah:"Геодааннайдары, тематическай карталары уонна картографическай материаллары үлэлэтии."}},
+ {icon:"◫",key:"analysis",title:{ru:"Анализ пространственных данных",en:"Spatial data analysis",fr:"Analyse de données spatiales",sah:"Кэҥири дааннай анализ"},desc:{ru:"Пространственный анализ, оценка территорий и подготовка результатов.",en:"Spatial analysis, territory assessment and presentation of findings.",fr:"Analyse spatiale, évaluation territoriale et présentation des résultats.",sah:"Тэрилтэни уонна сир-дойду туһунан дааннайдары быһаарыы."}},
+ {icon:"▤",key:"webmaps",title:{ru:"Создание веб-карт",en:"Web map development",fr:"Création de cartes web",sah:"Веб-карталары оҥоруу"},desc:{ru:"Интерактивные карты для сайта, проекта или внутреннего использования.",en:"Interactive maps for websites, projects or internal use.",fr:"Cartes interactives pour un site, un projet ou un usage interne.",sah:"Сайтка, бырайыакка интерактивнай карталары оҥоруу."}},
+ {icon:"＋",key:"build",title:{ru:"Помощь в сборке ПК",en:"PC building assistance",fr:"Aide au montage PC",sah:"ПК хомуйууга көмө"},desc:{ru:"Подбор совместимых комплектующих и помощь со сборкой компьютера.",en:"Compatible component selection and hands-on PC assembly assistance.",fr:"Choix de composants compatibles et aide au montage.",sah:"Сөп түбэһэр комплектующайдары талсыы уонна ПК хомуйууга көмө."}},
+ {icon:"✳",key:"other",title:{ru:"Другая услуга",en:"Something else",fr:"Autre demande",sah:"Атын үлэ"},desc:{ru:"Открыт к экспериментам, индивидуальным задачам и расширению услуг.",en:"Open to experiments, custom projects and expanding the service range.",fr:"Ouvert aux expérimentations, projets personnalisés et nouvelles prestations.",sah:"Атын санааларга, туспа бырайыактарга бэлэммин."}}
+];
+const dict={
+ru:{lang:"🌐 Русский ▾",navServices:"Услуги",navAbout:"Обо мне",navRequest:"Заявка",eyebrow:"IT-ПОДДЕРЖКА · СЕТИ · ГИС",heroTitle:"Технологии должны<br><em>работать.</em>",heroLead:"Помогаю решать технические задачи: от настройки компьютера и локальной сети до создания интерактивных карт и анализа пространственных данных.",heroCta:"Оставить заявку ↗",heroMore:"Посмотреть услуги",servicesKicker:"ЧЕМ МОГУ ПОМОЧЬ",servicesTitle:"Технические услуги",servicesNote:"От разовой компьютерной помощи до комплексных сетевых и геоинформационных задач.",aboutLabel:"ПРОФЕССИОНАЛЬНЫЙ ПРОФИЛЬ",aboutKicker:"ОБО МНЕ",aboutTitle:"Практичный подход к технологиям",aboutText:"Я работаю инженером медицинской техники в Якутском республиканском онкологическом диспансере. Вне основной работы развиваю частную практику в сфере системного администрирования, компьютерной помощи и геоинформационных технологий.",aboutText2:"Подхожу к задачам последовательно: разобраться в причине, предложить понятное решение и объяснить результат. Также открыт к нестандартным задачам и новым направлениям.",requestKicker:"ЕСТЬ ЗАДАЧА?",requestTitle:"Расскажите, что нужно сделать",requestNote:"Выберите одну или несколько услуг, опишите задачу и оставьте удобный способ связи. Я получу заявку на электронную почту.",directTitle:"Связь по заявкам",directText:"Заявки с сайта направляются на рабочую почту для обращений. Не отправляйте через форму пароли, медицинские данные или другую конфиденциальную информацию.",directLocation:"📍 Якутск, Республика Саха (Якутия)",formTitle:"Новая заявка",formSub:"Поля со звёздочкой обязательны.",chooseServices:"Выберите услуги *",describe:"Опишите задачу *",yourName:"Ваше имя *",yourContact:"Телефон / Email / Telegram *",privacy:"Нажимая кнопку, вы соглашаетесь на использование указанных контактных данных исключительно для ответа на вашу заявку.",submit:"Отправить заявку ↗",footerLine:"Системное администрирование · Компьютерная помощь · GIS",descPlaceholder:"Например: нужно настроить домашнюю сеть Wi-Fi и подключить принтер...",namePlaceholder:"Как к вам обращаться?",contactPlaceholder:"Как с вами связаться?",sent:"Заявка отправляется. Если это первая отправка, FormSubmit пришлёт на указанный адрес подтверждение активации.",error:"Не удалось отправить заявку. Проверьте подключение к интернету или свяжитесь по электронной почте."},
+en:{lang:"🌐 English ▾",navServices:"Services",navAbout:"About",navRequest:"Request",eyebrow:"IT SUPPORT · NETWORKS · GIS",heroTitle:"Technology should<br><em>just work.</em>",heroLead:"I help solve technical problems — from computer and local network setup to interactive web maps and spatial data analysis.",heroCta:"Send a request ↗",heroMore:"Explore services",servicesKicker:"WHAT I CAN HELP WITH",servicesTitle:"Technical services",servicesNote:"From one-off computer support to network and geospatial projects.",aboutLabel:"PROFESSIONAL PROFILE",aboutKicker:"ABOUT ME",aboutTitle:"A practical approach to technology",aboutText:"I work as a medical equipment engineer at the Yakutsk Republican Oncology Dispensary. Alongside my main job, I provide independent services in system administration, computer support and geospatial technology.",aboutText2:"My approach is straightforward: identify the cause, propose a clear solution and explain the result. I am also open to unusual requests and new areas of work.",requestKicker:"HAVE A TASK?",requestTitle:"Tell me what you need",requestNote:"Choose one or more services, describe the task and leave a contact method. Your request will be sent to my email.",directTitle:"Request contact",directText:"Website requests are sent to my contact email. Please do not submit passwords, medical information or other confidential data through this form.",directLocation:"📍 Yakutsk, Republic of Sakha (Yakutia)",formTitle:"New request",formSub:"Fields marked with * are required.",chooseServices:"Choose services *",describe:"Describe the task *",yourName:"Your name *",yourContact:"Phone / Email / Telegram *",privacy:"By submitting, you agree that your contact details will be used solely to respond to your request.",submit:"Send request ↗",footerLine:"System administration · Computer support · GIS",descPlaceholder:"For example: I need help setting up a home Wi-Fi network and printer...",namePlaceholder:"How should I address you?",contactPlaceholder:"How can I reach you?",sent:"Your request is being sent. For the first submission, FormSubmit will email the recipient address to activate delivery.",error:"The request could not be sent. Check your internet connection or contact me by email."},
+fr:{lang:"🌐 Le français ▾",navServices:"Services",navAbout:"À propos",navRequest:"Demande",eyebrow:"SUPPORT IT · RÉSEAUX · SIG",heroTitle:"La technologie doit<br><em>fonctionner.</em>",heroLead:"Je vous aide à résoudre vos problèmes techniques : configuration informatique et réseau local, cartes web interactives et analyse de données spatiales.",heroCta:"Envoyer une demande ↗",heroMore:"Voir les services",servicesKicker:"COMMENT JE PEUX AIDER",servicesTitle:"Services techniques",servicesNote:"De l'assistance informatique ponctuelle aux projets réseau et géomatiques.",aboutLabel:"PROFIL PROFESSIONNEL",aboutKicker:"À PROPOS",aboutTitle:"Une approche pragmatique de la technologie",aboutText:"Je travaille comme ingénieur en équipements médicaux au dispensaire oncologique républicain de Yakoutsk. En parallèle, je propose des services indépendants en administration système, assistance informatique et technologies géospatiales.",aboutText2:"Ma méthode : identifier la cause, proposer une solution claire et expliquer le résultat. Je suis également ouvert aux demandes atypiques et aux nouveaux domaines.",requestKicker:"UN BESOIN ?",requestTitle:"Décrivez votre besoin",requestNote:"Choisissez un ou plusieurs services, décrivez votre demande et indiquez un moyen de contact. Votre demande sera envoyée par e-mail.",directTitle:"Contact pour les demandes",directText:"Les demandes du site sont envoyées à mon adresse de contact. N'envoyez pas de mots de passe, de données médicales ni d'autres informations confidentielles via ce formulaire.",directLocation:"📍 Iakoutsk, République de Sakha (Iakoutie)",formTitle:"Nouvelle demande",formSub:"Les champs marqués d'un * sont obligatoires.",chooseServices:"Choisissez les services *",describe:"Décrivez votre besoin *",yourName:"Votre nom *",yourContact:"Téléphone / E-mail / Telegram *",privacy:"En envoyant ce formulaire, vous acceptez que vos coordonnées soient utilisées uniquement pour répondre à votre demande.",submit:"Envoyer la demande ↗",footerLine:"Administration système · Assistance informatique · SIG",descPlaceholder:"Par exemple : configurer un réseau Wi-Fi domestique et une imprimante...",namePlaceholder:"Comment vous appeler ?",contactPlaceholder:"Comment vous contacter ?",sent:"Votre demande est en cours d'envoi. Lors du premier envoi, FormSubmit enverra un e-mail de confirmation pour activer la réception.",error:"Impossible d'envoyer la demande. Vérifiez votre connexion ou contactez-moi par e-mail."},
+sah:{lang:"🌐 Саха тыла ▾",navServices:"Услуулар",navAbout:"Мин туһум",navRequest:"Ыйытыы",eyebrow:"IT КӨМӨ · СИТИМ · ГИС",heroTitle:"Технологиялар<br><em>үлэлииллэрэ наада.</em>",heroLead:"Техническэй ыйытыылары быһаарабын: компьютер уонна локальнай ситим настройкатыттан интерактивнай карталары оҥоруу уонна кэҥири дааннай анализыгар диэри.",heroCta:"Ыйытыы ыытарга ↗",heroMore:"Услуулар",servicesKicker:"ТУГУНАН КӨМӨЛӨҺӨБҮН",servicesTitle:"Техническэй услуулар",servicesNote:"Компьютер көмөтүттэн ситим уонна геоинформационнай бырайыактарыгар диэри.",aboutLabel:"ПРОФЕССИОНАЛЬНАЙ ПРОФИЛЬ",aboutKicker:"МИН ТУҺУМ",aboutTitle:"Технологияларга практическай сыһыан",aboutText:"Якутскай республикатааҕы онкологическай диспансерга медицинскэй техниканы инженерынан үлэлиибин. Негизнай үлэмтэн таска системнай администрирование, компьютер көмөтө уонна геоинформационнай технологиялар салааларыгар туспа услууларбын салҕыыбын.",aboutText2:"Ыйытыылары сөпкө быһаарыыга дьулуһабын: төрүөтүн булуу, өйдөбүллээх быһаарыыны биэрии уонна тугу оҥорбутумун быһаарыы. Саҥа уонна туспа сорудахтарга бэлэммин.",requestKicker:"ЫЙЫТЫЫҤ БААР ДУО?",requestTitle:"Тугу оҥорор наада буоларын суруй",requestNote:"Биир уонна эбэтэр элбэх услуубу тал, сорудаҕы быһаар уонна холбонор суолгутун биэр. Ыйытыы почтаҕа кэлэр.",directTitle:"Ыйытыы холбоһуута",directText:"Сайттан ыытыллыбыт ыйытыылар почтаҕа кэлэллэр. Бу формаҕа пароль, медицинскэй дааннай эбэтэр тус боппуруостарга сыһыаннаах информацияны суруйума.",directLocation:"📍 Дьокуускай, Саха Өрөспүүбүлүкэтэ",formTitle:"Саҥа ыйытыы",formSub:"* суолталаах суоллар толоруллуохтаахтар.",chooseServices:"Услууларынан тал *",describe:"Сорудаҕы быһаар *",yourName:"Аатыҥ *",yourContact:"Телефон / Email / Telegram *",privacy:"Ыытаргытынан, биэрбит холбоһуу дааннайдарыттан ыйытыыгытын хоруйдуурга эрэ туһаныыга сөбүлэһэҕит.",submit:"Ыытарга ↗",footerLine:"Системнай администрирование · Компьютер көмөтө · GIS",descPlaceholder:"Холобур: Wi-Fi ситими настройкалааһын уонна принтер холбонуута наада...",namePlaceholder:"Тугуй ааттаан ыҥырыахха?",contactPlaceholder:"Ханнык суолунан холбоһуохха?",sent:"Ыйытыы ыытылла турар. Бастакы ыытыы кэннэ FormSubmit почтаҕа подтверждение ыытар, ону бигэргэттэххитинэ ыйытыылар кэлэллэр.",error:"Ыйытыыны ыытар сатаммата. Интернет холбонуугун көр эбэтэр почтанан суруй."}
+};
+let lang=localStorage.getItem("zd-lang")||"ru";
+function renderServices(){
+ const cards=document.getElementById("serviceCards"), checks=document.getElementById("serviceChecks");
+ cards.innerHTML="";checks.innerHTML="";
+ serviceData.forEach((s,i)=>{
+  const card=document.createElement("article");card.className="service";
+  card.innerHTML=`<div class="service-icon">${s.icon}</div><h3>${s.title[lang]}</h3><p>${s.desc[lang]}</p>`;cards.appendChild(card);
+  const label=document.createElement("label");label.className="check";
+  label.innerHTML=`<input type="checkbox" value="${s.title[lang]}"><span>${s.title[lang]}</span>`;checks.appendChild(label);
+ });
+}
+function applyLang(){
+ const d=dict[lang];document.documentElement.lang=lang==="sah"?"sah":lang;
+ document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(d[k])el.textContent=d[k]});
+ document.querySelectorAll("[data-html]").forEach(el=>{const k=el.dataset.html;if(d[k])el.innerHTML=d[k]});
+ document.querySelectorAll("[data-placeholder]").forEach(el=>{const k=el.dataset.placeholder;if(d[k])el.placeholder=d[k]});
+ document.getElementById("langBtn").textContent=d.lang;
+ renderServices();
+}
+document.getElementById("langBtn").addEventListener("click",()=>{const m=document.getElementById("langMenu");m.classList.toggle("open");document.getElementById("langBtn").setAttribute("aria-expanded",m.classList.contains("open"))});
+function chooseLanguage(next){lang=next;localStorage.setItem("zd-lang",lang);document.getElementById("langMenu").classList.remove("open");document.getElementById("welcome").classList.add("hidden");applyLang()}
+document.querySelectorAll(".lang-option,.welcome-option").forEach(b=>b.addEventListener("click",()=>chooseLanguage(b.dataset.lang)));
+document.addEventListener("click",e=>{if(!e.target.closest(".lang-wrap"))document.getElementById("langMenu").classList.remove("open")});
+document.getElementById("year").textContent=new Date().getFullYear();
+const form=document.getElementById("requestForm"), statusBox=document.getElementById("formStatus");
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const selected=[...document.querySelectorAll("#serviceChecks input:checked")].map(x=>x.value);
+ if(!selected.length){statusBox.className="status show error";statusBox.textContent=dict[lang].error+" — "+dict[lang].chooseServices;return}
+ document.getElementById("selectedServices").value=selected.join(", ");
+ const btn=form.querySelector("button[type=submit]");btn.disabled=true;btn.style.opacity=".65";
+ try{
+  const response=await fetch(form.action,{method:"POST",body:new FormData(form),headers:{"Accept":"application/json"}});
+  if(response.ok){statusBox.className="status show info";statusBox.textContent=dict[lang].sent;form.reset();}
+  else throw new Error("send failed");
+ }catch(err){statusBox.className="status show error";statusBox.textContent=dict[lang].error;}
+ finally{btn.disabled=false;btn.style.opacity="1"}
+});
+applyLang();
+</script>
+</body>
+</html>
