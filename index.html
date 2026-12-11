@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07111d">
+<meta name="description" content="NULL FORGE — системное администрирование, компьютерная помощь, GIS и мастер на час в Якутске.">
+<title>NULL FORGE — IT, GIS & мастер на час</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06101b;--bg2:#0a1928;--panel:#0d2032;--panel2:#10283d;--line:#1d3c54;--cyan:#51d8f5;--blue:#2588d9;--ice:#dff8ff;--muted:#91a9bb;--white:#f4fbff;--text:#d5e5ee;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}img{max-width:100%;display:block}.shell{width:min(var(--max),calc(100% - 48px));margin:auto}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 75% 8%,#0d4c6a30,transparent 35%),linear-gradient(180deg,#07111d,#081522 60%,#06101b)}
+.top{height:76px;position:sticky;top:0;z-index:20;background:#06111deF;border-bottom:1px solid #163349;backdrop-filter:blur(16px)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{font:800 21px Manrope,sans-serif;letter-spacing:.13em;color:#f5fbff;white-space:nowrap}.brand span{color:var(--cyan)}
+.navlinks{display:flex;align-items:center;gap:27px;color:#a8bdca;font-size:13px}.navlinks a:hover{color:var(--cyan)}
+.navright{display:flex;align-items:center;gap:12px}.lang-wrap{position:relative}
+.lang-btn{min-height:42px;padding:9px 12px;border:1px solid #2a4a60;background:#0d2030;color:#e5f7ff;border-radius:10px;font-size:12px;cursor:pointer}
+.lang-menu{display:none;position:absolute;right:0;top:49px;min-width:190px;padding:7px;background:#0d2030;border:1px solid #2a4a60;border-radius:13px;box-shadow:0 18px 50px #0009}.lang-menu.open{display:block}
+.lang-option{display:flex;align-items:center;gap:10px;width:100%;padding:11px;border:0;border-radius:8px;background:transparent;color:#e5f7ff;text-align:left;cursor:pointer;font-size:13px}.lang-option:hover{background:#17334a}
+.flag{width:24px;height:16px;flex:0 0 24px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px #ffffff30}
+.nav-cta{padding:11px 15px;border-radius:10px;background:#b8f3ff;color:#061522;font-weight:800;font-size:12px}
+.hero{min-height:660px;position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;border-bottom:1px solid #17384e}
+.hero-photo{position:absolute;inset:0;z-index:-2;background:url("hero-server.jpg") center 42%/cover no-repeat;opacity:.56}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#06101bf5 0%,#06101bdc 42%,#06101b58 75%,#06101b80 100%),linear-gradient(0deg,#06101b 0%,transparent 35%,#06101b22)}
+.hero:after{content:"";position:absolute;right:7%;top:12%;width:300px;height:300px;border:1px solid #55dfff30;border-radius:50%;box-shadow:0 0 0 35px #55dfff08,0 0 0 75px #55dfff05;pointer-events:none}
+.hero-inner{padding:90px 0 100px;position:relative;max-width:780px}
+.eyebrow,.kicker{font:500 11px "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+.pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7df2ff;box-shadow:0 0 14px #51d8f5;margin-right:10px}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif}h1{font-size:clamp(42px,6.6vw,78px);line-height:1.02;letter-spacing:-.06em;color:var(--white);margin:24px 0 20px;max-width:800px}
+h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 28px #51d8f540}
+.hero-lead{font-size:17px;line-height:1.8;color:#c0d2df;max-width:680px;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:27px}
+.meta-pill{border:1px solid #6bdcf344;background:#071c2bbd;color:#d9f6ff;padding:9px 12px;border-radius:999px;font:11px "DM Mono",monospace;letter-spacing:.04em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:13px 19px;border-radius:10px;font-size:13px;font-weight:800;transition:.2s;cursor:pointer;border:1px solid transparent}
+.btn-main{background:var(--cyan);color:#061522;box-shadow:0 8px 28px #51d8f52c}.btn-main:hover{background:#a7f1ff;transform:translateY(-2px)}
+.btn-outline{border-color:#5a839b;color:#effaff;background:#071a2a99}.btn-outline:hover{border-color:var(--cyan);color:var(--cyan)}
+.hero-foot{margin-top:42px;display:flex;gap:22px;flex-wrap:wrap;color:#87a4b8;font:10px "DM Mono",monospace;letter-spacing:.12em}
+.hero-foot span:before{content:"//";color:var(--cyan);margin-right:8px}
+.section{padding:92px 0;position:relative}
+.section.alt{background:linear-gradient(180deg,#0a1a29,#091725);border-block:1px solid #153349}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:34px}
+h2{font-size:clamp(30px,4vw,47px);line-height:1.1;letter-spacing:-.045em;color:var(--white);margin:12px 0 0}
+.section-note{max-width:430px;color:#9eb3c2;font-size:14px;line-height:1.75;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{position:relative;overflow:hidden;min-height:205px;padding:23px;border:1px solid #1c3c53;border-radius:15px;background:linear-gradient(145deg,#10263a,#0a1b2b 75%);transition:.22s}
+.card:after{content:"";position:absolute;width:130px;height:130px;right:-60px;bottom:-75px;border-radius:50%;border:1px solid #51d8f52b;box-shadow:0 0 0 18px #51d8f508}
+.card:hover{transform:translateY(-4px);border-color:#4bbbd4;box-shadow:0 18px 50px #0004}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.card-icon{width:42px;height:42px;display:grid;place-items:center;border:1px solid #3b91a8;background:#0d3446;color:var(--cyan);border-radius:11px;font-size:19px}
+.card-index{font:10px "DM Mono",monospace;color:#638398}
+.card h3{font-size:17px;color:#effaff;margin:0 0 9px}.card p{font-size:13px;line-height:1.65;color:#9eb3c2;margin:0;max-width:340px}
+.card-tag{display:inline-block;margin-top:17px;color:#71dff4;font:10px "DM Mono",monospace;letter-spacing:.09em;text-transform:uppercase}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.feature{min-height:340px;position:relative;overflow:hidden;border-radius:16px;border:1px solid #21445b;background:#0d2032}
+.feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;transition:transform .5s}
+.feature:hover img{transform:scale(1.035)}
+.feature:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#06111df5 0%,#06111d8c 50%,#06111d08 100%)}
+.feature-copy{position:absolute;z-index:1;left:25px;right:25px;bottom:25px}
+.feature-copy .kicker{font-size:10px}.feature-copy h3{font-size:24px;color:#f3fbff;margin:9px 0}.feature-copy p{font-size:13px;color:#c0d3df;line-height:1.65;max-width:500px;margin:0}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;align-items:center}
+.profile-panel{border:1px solid #26516b;border-radius:16px;padding:27px;background:radial-gradient(circle at 80% 10%,#1d668433,transparent 40%),linear-gradient(145deg,#102a40,#091725);min-height:290px;display:flex;flex-direction:column;justify-content:space-between}
+.profile-logo{font:800 38px Manrope;letter-spacing:.08em;color:#f4fbff}.profile-logo span{color:var(--cyan)}
+.profile-status{font:11px "DM Mono",monospace;color:#8caabd;line-height:1.9}
+.profile-status strong{color:#7ef0ff;font-weight:500}
+.about-copy p{font-size:14px;line-height:1.85;color:#a9bfce}.about-copy p strong{color:#f2fbff}
+.about-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.tag{border:1px solid #25485f;background:#0c2132;color:#bceefa;padding:8px 10px;border-radius:7px;font:10px "DM Mono",monospace}
+.disclaimer{margin-top:18px;padding:14px 16px;border-left:2px solid var(--cyan);background:#0b1c2a;color:#90aaba;font-size:11px;line-height:1.65}
+.request{background:linear-gradient(180deg,#081725,#06111c)}
+.form-layout{display:grid;grid-template-columns:.72fr 1.28fr;gap:35px;align-items:start}
+.contact-panel{position:sticky;top:100px;border:1px solid #1e4057;background:#0d2031;border-radius:15px;padding:24px}
+.contact-panel h3{font-size:18px;color:#f2fbff;margin:0 0 12px}.contact-panel p{font-size:13px;line-height:1.7;color:#9eb4c3}
+.contact-email{display:block;color:var(--cyan);font-weight:700;word-break:break-word;margin:16px 0}
+.contact-line{font:10px "DM Mono",monospace;color:#7292a6;line-height:1.8}
+form{padding:28px;background:#eef7fb;color:#102334;border-radius:16px}
+.form-title{font-size:23px;color:#102334;margin:0 0 6px}.form-sub{font-size:12px;color:#637c8b;margin:0 0 21px}
+.field-label{display:block;font-size:12px;font-weight:800;color:#244256;margin:17px 0 9px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.check{display:flex;gap:9px;align-items:flex-start;min-height:43px;padding:11px;border:1px solid #d2e0e8;background:#f8fcfe;border-radius:9px;font-size:12px;line-height:1.45;cursor:pointer}
+.check:has(input:checked){border-color:#268ab0;background:#dff6fc}.check input{accent-color:#0786b5;margin:2px 0 0}
+input[type=text],textarea{width:100%;min-width:0;border:1px solid #cbdce5;border-radius:9px;background:#fff;padding:13px;color:#102334;font-size:14px;outline:none}
+input:focus,textarea:focus{border-color:#138db5;box-shadow:0 0 0 3px #138db51a}textarea{min-height:125px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.privacy{font-size:10px;line-height:1.6;color:#627b8a;margin:13px 0 16px}
+.submit{width:100%;border:0}.submit:disabled{opacity:.55;cursor:wait}
+.status{display:none;margin-top:12px;padding:12px;border-radius:9px;font-size:12px;line-height:1.5}.status.show{display:block}.status.error{background:#ffe5e8;color:#8d1b2c}.status.info{background:#d9f5fc;color:#075b77}
+footer{padding:27px 0;border-top:1px solid #17364b;background:#050d16;color:#7892a4;font-size:11px}
+.foot{display:flex;justify-content:space-between;gap:15px;align-items:center}.foot strong{font:800 15px Manrope;letter-spacing:.13em;color:#effaff}.foot strong span{color:var(--cyan)}
+.welcome{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:#030a12ed;backdrop-filter:blur(14px);overflow:auto}
+.welcome.hidden{display:none}.welcome-panel{width:min(540px,100%);padding:30px;background:#0c1e2d;border:1px solid #2a5369;border-radius:18px;box-shadow:0 30px 90px #000a}
+.welcome-brand{font:800 21px Manrope;letter-spacing:.13em;color:white}.welcome-brand span{color:var(--cyan)}
+.welcome-kicker{font:10px "DM Mono",monospace;color:#78a4bb;letter-spacing:.15em;margin:8px 0 26px}
+.welcome-panel h2{font-size:25px;margin:0 0 8px}.welcome-sub{font-size:12px;color:#9bb2c1;margin:0 0 22px}
+.welcome-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.welcome-option{display:grid;grid-template-columns:35px 1fr;align-items:center;gap:10px;text-align:left;min-height:58px;padding:12px;border:1px solid #24445a;border-radius:10px;background:#10283b;color:#e9f8ff;cursor:pointer;font-weight:700;font-size:13px}
+.welcome-option:hover{border-color:var(--cyan);background:#14364b}.welcome-option img{width:30px;height:20px;object-fit:cover;border-radius:2px;grid-row:1/3}
+.welcome-option small{font-size:10px;color:#8caabd;font-weight:400}
+@media(min-width:1450px){.hero{min-height:740px}.hero-inner{padding:115px 0}}
+@media(max-width:900px){.navlinks{gap:15px}.nav-cta{display:none}.hero{min-height:600px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.about-grid{gap:35px}.form-layout{grid-template-columns:1fr}.contact-panel{position:relative;top:auto;order:2}.form-layout form{order:1}}
+@media(max-width:640px){
+ .shell{width:calc(100% - 34px)}.top{height:66px}.brand{font-size:17px}.navlinks{display:none}.lang-btn{font-size:11px;padding:8px 9px;max-width:145px}
+ .hero{min-height:0}.hero-photo{background-position:58% center;opacity:.42}.hero:before{background:linear-gradient(90deg,#06101bf5,#06101bdc 65%,#06101b99),linear-gradient(0deg,#06101b 0%,transparent 55%)}
+ .hero-inner{padding:76px 0 67px}h1{font-size:clamp(39px,11vw,57px);margin:19px 0}.hero-lead{font-size:14px;line-height:1.75}
+ .hero-actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:26px}.btn{width:100%;min-height:49px}.hero-foot{gap:12px;margin-top:29px;font-size:9px}
+ .section{padding:62px 0}.section-head{display:block;margin-bottom:25px}h2{font-size:clamp(29px,8vw,38px)}.section-note{font-size:13px;margin-top:13px}
+ .cards{grid-template-columns:1fr;gap:10px}.card{min-height:0;padding:19px}.card-top{margin-bottom:15px}.card-icon{width:38px;height:38px}.card h3{font-size:16px}
+ .feature-grid{grid-template-columns:1fr}.feature{min-height:280px}.feature-copy{left:19px;right:19px;bottom:19px}.feature-copy h3{font-size:21px}
+ .about-grid{grid-template-columns:1fr;gap:20px}.profile-panel{min-height:210px;padding:22px}.profile-logo{font-size:31px}.about-copy p{font-size:13px}
+ .form-layout{gap:16px}form{padding:21px 16px}.form-title{font-size:21px}.checks,.two{grid-template-columns:1fr}.check{min-height:45px;font-size:13px}
+ input[type=text],textarea{font-size:16px;padding:13px}.contact-panel{padding:20px}.foot{align-items:flex-start;flex-direction:column;gap:8px;line-height:1.6}
+ .welcome-panel{padding:24px 18px}.welcome-options{grid-template-columns:1fr}.welcome-panel h2{font-size:22px}
+}
+@media(max-width:360px){.shell{width:calc(100% - 28px)}.brand{font-size:15px}.lang-btn{font-size:10px}.hero-inner{padding-top:62px}h1{font-size:38px}}
+@media(orientation:landscape) and (max-height:520px) and (max-width:950px){.hero{min-height:0}.hero-inner{padding:40px 0}.hero-photo{background-position:center 42%}.welcome-panel{max-height:calc(100dvh - 20px);overflow:auto}.welcome-options{grid-template-columns:1fr 1fr}}
+@media(hover:none){.card:hover,.btn-main:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+ <div class="welcome-panel">
+  <div class="welcome-brand">NULL<span> FORGE</span></div>
+  <p class="welcome-kicker">IT / GIS / TECHNICAL & HOME ASSISTANCE</p>
+  <h2 id="welcomeTitle">Выберите язык / Choose your language</h2>
+  <p class="welcome-sub">Тылы тал / Choisissez votre langue</p>
+  <div class="welcome-options">
+   <button class="welcome-option" data-lang="sah"><img src="sakha-flag.svg" alt=""><span>Саха тыла</span><small>Саха Өрөспүүбүлүкэтэ</small></button>
+   <button class="welcome-option" data-lang="ru"><img src="ru-flag.svg" alt=""><span>Русский</span><small>Русский язык</small></button>
+   <button class="welcome-option" data-lang="en"><img src="uk-flag.svg" alt=""><span>English</span><small>English language</small></button>
+   <button class="welcome-option" data-lang="fr"><img src="fr-flag.svg" alt=""><span>Le français</span><small>Langue française</small></button>
+  </div>
+ </div>
+</div>
+<header class="top">
+ <div class="shell nav">
+  <a class="brand" href="#home">NULL<span> FORGE</span></a>
+  <nav class="navlinks"><a href="#services" data-i="navServices">Услуги</a><a href="#about" data-i="navAbout">Обо мне</a><a href="#request" data-i="navRequest">Заявка</a></nav>
+  <div class="navright">
+   <a class="nav-cta" href="#request" data-i="navCta">Оставить заявку ↗</a>
+   <div class="lang-wrap">
+    <button class="lang-btn" id="langBtn" aria-expanded="false">🌐 Русский ▾</button>
+    <div class="lang-menu" id="langMenu">
+     <button class="lang-option" data-lang="sah"><img class="flag" src="sakha-flag.svg" alt=""> Саха тыла</button>
+     <button class="lang-option" data-lang="ru"><img class="flag" src="ru-flag.svg" alt=""> Русский</button>
+     <button class="lang-option" data-lang="en"><img class="flag" src="uk-flag.svg" alt=""> English</button>
+     <button class="lang-option" data-lang="fr"><img class="flag" src="fr-flag.svg" alt=""> Le français</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="hero-photo"></div>
+ <div class="shell"><div class="hero-inner">
+  <div class="eyebrow"><span class="pulse"></span><span data-i="eyebrow">YAKUTSK / SYSTEMS / PRACTICAL HELP</span></div>
+  <h1 data-html="heroTitle">От серверной<br>до <em>вашего дома.</em></h1>
+  <p class="hero-lead" data-i="heroLead">Системное администрирование, компьютерная помощь, GIS и бытовые задачи. Разберусь с техникой, сетью или домашней неисправностью — от настройки ПК до помощи по дому.</p>
+  <div class="hero-meta"><span class="meta-pill" data-i="pill1">IT / SYSTEM ADMIN</span><span class="meta-pill" data-i="pill2">GIS / MAPPING</span><span class="meta-pill" data-i="pill3">MASTER FOR AN HOUR</span></div>
+  <div class="hero-actions"><a class="btn btn-main" href="#request" data-i="heroCta">Обсудить задачу ↗</a><a class="btn btn-outline" href="#services" data-i="heroMore">Посмотреть направления</a></div>
+  <div class="hero-foot"><span data-i="heroFoot1">ИНЖЕНЕР МЕДТЕХНИКИ · ЯРОД</span><span data-i="heroFoot2">ЧАСТНЫЕ УСЛУГИ · ЯКУТСК</span></div>
+ </div></div>
+</section>
+<section class="section" id="services">
+ <div class="shell">
+  <div class="section-head"><div><div class="kicker" data-i="servicesKicker">WHAT I CAN DO</div><h2 data-i="servicesTitle">Техническая и бытовая помощь</h2></div><p class="section-note" data-i="servicesNote">Основное направление — системное администрирование. Но если задача выходит за рамки компьютеров, тоже можно обратиться: оценю объём работ и скажу, чем смогу помочь.</p></div>
+  <div class="cards" id="serviceCards"></div>
+ </div>
+</section>
+<section class="section alt">
+ <div class="shell">
+  <div class="section-head"><div><div class="kicker" data-i="visualKicker">FIELD / WORKSHOP</div><h2 data-i="visualTitle">От цифровой инфраструктуры до бытовой техники</h2></div><p class="section-note" data-i="visualNote">Практичный подход: диагностика, понятный план и аккуратное выполнение в пределах компетенции.</p></div>
+  <div class="feature-grid">
+   <article class="feature"><img src="arctic-network.jpg" alt="Северная инфраструктура связи и сетевое оборудование" loading="lazy"><div class="feature-copy"><div class="kicker" data-i="feature1Kicker">NETWORKS / INFRASTRUCTURE</div><h3 data-i="feature1Title">Сети и инфраструктура</h3><p data-i="feature1Text">Локальные сети, подключение оборудования, Wi-Fi, рабочие станции и диагностика.</p></div></article>
+   <article class="feature"><img src="repair-workbench.jpg" alt="Рабочее место для диагностики и ремонта техники" loading="lazy"><div class="feature-copy"><div class="kicker" data-i="feature2Kicker">REPAIR / HOME SUPPORT</div><h3 data-i="feature2Title">Ремонт и помощь по дому</h3><p data-i="feature2Text">Компьютеры, мелкий бытовой ремонт, розетки, светильники и помощь с домашней техникой.</p></div></article>
+  </div>
+ </div>
+</section>
+<section class="section" id="about">
+ <div class="shell about-grid">
+  <div class="profile-panel">
+   <div><div class="kicker" data-i="profileKicker">TECHNICAL PROFILE</div><div class="profile-logo">NULL<span> FORGE</span></div></div>
+   <div class="profile-status"><div><strong>●</strong> <span data-i="profileStatus">ИНЖЕНЕР МЕДИЦИНСКОЙ ТЕХНИКИ</span></div><div>YAROD / YAKUTSK</div><div><strong>●</strong> <span data-i="profilePrivate">НЕЗАВИСИМЫЕ ЧАСТНЫЕ УСЛУГИ</span></div></div>
+  </div>
+  <div class="about-copy">
+   <div class="kicker" data-i="aboutKicker">ABOUT ME</div><h2 data-i="aboutTitle">Инженерный подход без лишних слов</h2>
+   <p data-i="aboutText">Моя основная работа — инженер медицинской техники в Якутском республиканском онкологическом диспансере (ЯРОД). В частном порядке отдельно от основной работы оказываю услуги системного администратора: настройка компьютеров, сетей, оборудования и программного обеспечения.</p>
+   <p data-i="aboutText2">Также готов рассматривать бытовые задачи в формате «мастер на час»: мелкий ремонт, установка и замена простых элементов, помощь с сантехникой и бытовой техникой — холодильниками, стиральными машинами и другим оборудованием. Сначала уточняю задачу и оцениваю, могу ли выполнить её безопасно и качественно.</p>
+   <div class="about-tags"><span class="tag">SYSADMIN</span><span class="tag">LAN / WI-FI</span><span class="tag">PC HARDWARE</span><span class="tag">GIS / QGIS</span><span class="tag">HOME REPAIR</span><span class="tag">APPLIANCES</span></div>
+   <div class="disclaimer" data-i="disclaimer">Частные услуги оказываются самостоятельно и не являются услугами ЯРОД. Не использую оборудование, ресурсы или рабочее время работодателя для частных заказов. Электромонтажные и сантехнические работы выполняю только в пределах своей квалификации; сложные и потенциально опасные работы могу рекомендовать передать профильному специалисту.</div>
+  </div>
+ </div>
+</section>
+<section class="section request" id="request">
+ <div class="shell">
+  <div class="section-head"><div><div class="kicker" data-i="requestKicker">START A REQUEST</div><h2 data-i="requestTitle">Опишите, что нужно сделать</h2></div><p class="section-note" data-i="requestNote">Можно выбрать несколько направлений или отметить «Другая задача». Даже если не уверены, к какой категории относится проблема, просто опишите её.</p></div>
+  <div class="form-layout">
+   <aside class="contact-panel"><h3 data-i="directTitle">Связь напрямую</h3><p data-i="directText">Оставьте заявку через форму или напишите на почту. В сообщении достаточно кратко описать задачу и удобный способ связи.</p><a class="contact-email" href="mailto:nullforge56@proton.me">nullforge56@proton.me</a><div class="contact-line" data-i="directLocation">LOCATION / ЯКУТСК, РЕСПУБЛИКА САХА</div><p data-i="directPrivacy">Не отправляйте пароли, медицинские сведения, документы и другую конфиденциальную информацию.</p></aside>
+   <form id="requestForm" action="https://formsubmit.co/nullforge56@proton.me" method="POST">
+    <h3 class="form-title" data-i="formTitle">Новая заявка</h3><p class="form-sub" data-i="formSub">Отметьте подходящие направления и расскажите о задаче.</p>
+    <label class="field-label" data-i="chooseServices">Направления помощи *</label><div class="checks" id="serviceChecks"></div>
+    <label class="field-label" for="description" data-i="describe">Что нужно сделать? *</label><textarea id="description" name="Описание задачи" required minlength="10" data-placeholder="descPlaceholder" placeholder="Кратко опишите задачу"></textarea>
+    <div class="two"><div><label class="field-label" for="clientName" data-i="yourName">Ваше имя *</label><input id="clientName" name="Имя" type="text" required maxlength="100" autocomplete="name" data-placeholder="namePlaceholder" placeholder="Ваше имя"></div><div><label class="field-label" for="clientContact" data-i="yourContact">Как с вами связаться? *</label><input id="clientContact" name="Контакт для связи" type="text" required maxlength="150" data-placeholder="contactPlaceholder" placeholder="Телефон, email или Telegram"></div></div>
+    <input type="hidden" name="Выбранные направления" id="selectedServices">
+    <input type="hidden" name="_subject" value="Новая заявка с сайта NULL FORGE">
+    <input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="true">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <p class="privacy" data-i="privacy">Контактные данные используются только для ответа на заявку. Не указывайте пароли и конфиденциальные сведения.</p>
+    <button class="btn btn-main submit" type="submit" data-i="submit">Отправить заявку ↗</button><div class="status" id="formStatus" role="status"></div>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="shell foot"><strong>NULL<span> FORGE</span></strong><span data-i="footerLine">Системное администрирование · GIS · Мастер на час</span><span>© <span id="year"></span> NULL FORGE</span></div></footer>
+<script>
+const serviceData=[
+ {icon:"⌘",key:"sys",tag:"SYSTEM ADMIN",title:{ru:"Системное администрирование",en:"System administration",fr:"Administration système",sah:"Системнай администрирование"},desc:{ru:"Настройка Windows и Linux, установка ПО, обслуживание рабочих станций, диагностика и устранение неполадок.",en:"Windows and Linux setup, software installation, workstation maintenance, diagnostics and troubleshooting.",fr:"Configuration Windows et Linux, installation de logiciels, maintenance des postes et diagnostic.",sah:"Windows, Linux настройкалары, программаны туруоруу, компьютер көрүү уонна быраабыланы булуу."}},
+ {icon:"⌁",key:"network",tag:"LAN / WI-FI",title:{ru:"Сети и подключение",en:"Networks & connectivity",fr:"Réseaux et connectivité",sah:"Ситим уонна холбонуу"},desc:{ru:"Проектирование ЛВС, настройка роутеров, Wi-Fi, VLAN, подключение принтеров и другого оборудования.",en:"LAN planning, router and Wi-Fi setup, VLANs, printers and connected equipment.",fr:"Conception LAN, configuration routeur et Wi-Fi, VLAN, imprimantes et équipements.",sah:"Локальнай ситим, роутер, Wi-Fi, принтер уонна атын төхөөрөмжөнү холбонуу."}},
+ {icon:"▣",key:"pc",tag:"PC / HARDWARE",title:{ru:"Компьютеры и ремонт ПК",en:"PC support & repair",fr:"Assistance et réparation PC",sah:"Компьютер көмөтө уонна ремоннааһын"},desc:{ru:"Диагностика, чистка, замена комплектующих, сборка ПК, подбор деталей и восстановление работоспособности.",en:"Diagnostics, cleaning, component replacement, PC assembly, parts selection and repair.",fr:"Diagnostic, nettoyage, remplacement de composants, montage et remise en état.",sah:"Компьютер диагностика, чистка, деталлары уларытыы уонна хомуйуу."}},
+ {icon:"▯",key:"devices",tag:"PHONES / SOFTWARE",title:{ru:"Смартфоны и программы",en:"Phones & software",fr:"Smartphones et logiciels",sah:"Смартфон уонна программа"},desc:{ru:"Настройка смартфонов, приложений, резервного копирования, переноса данных и учётных записей.",en:"Smartphone and app setup, backups, data transfer and account configuration.",fr:"Configuration de smartphones, applications, sauvegardes et transfert de données.",sah:"Смартфон настройката, приложениелар, дааннайдары көһөрүү."}},
+ {icon:"⌖",key:"gis",tag:"GIS / MAPPING",title:{ru:"ГИС и картография",en:"GIS & cartography",fr:"SIG et cartographie",sah:"ГИС уонна картография"},desc:{ru:"QGIS, веб-карты, тематическая картография, обработка и пространственный анализ данных.",en:"QGIS, web maps, thematic cartography, geodata processing and spatial analysis.",fr:"QGIS, cartes web, cartographie thématique et analyse spatiale.",sah:"QGIS, веб-карта, геодааннайдары көрүү уонна анализ."}},
+ {icon:"⌂",key:"electric",tag:"HOME / ELECTRICAL",title:{ru:"Мелкие работы по дому",en:"Small home repairs",fr:"Petits travaux à domicile",sah:"Дьиэҕэ көмө"},desc:{ru:"Замена ламп, светильников, розеток и выключателей, крепёж и другие несложные бытовые задачи.",en:"Light bulb and fixture replacement, sockets, switches, mounting and other small household tasks.",fr:"Remplacement d’ampoules, luminaires, prises et interrupteurs, fixations et petits travaux.",sah:"Лампочка, светильник, розетка уларытыы уонна дьиэҕэ улахан буолбатах үлэлэр."}},
+ {icon:"⟲",key:"plumbing",tag:"PLUMBING / APPLIANCES",title:{ru:"Сантехника и бытовая техника",en:"Plumbing & appliances",fr:"Plomberie et électroménager",sah:"Сантехника уонна бытовой техника"},desc:{ru:"Простые сантехнические задачи, подключение и первичная диагностика стиральных машин, холодильников и другой техники.",en:"Basic plumbing tasks, appliance connection and initial checks for washing machines, refrigerators and other equipment.",fr:"Petits travaux de plomberie, raccordement et premier diagnostic de lave-linge, réfrigérateurs et autres appareils.",sah:"Сантехникаҕа көмө, стиральнай машина, холодильник уонна атын бытовой техниканы холбонуу, көрүү."}},
+ {icon:"＋",key:"hour",tag:"HANDYMAN",title:{ru:"Мастер на час",en:"Handyman",fr:"Homme à tout faire",sah:"Мастер на час"},desc:{ru:"Разовые поручения, сборка мебели, установка полок, мелкий ремонт и помощь с задачами по дому.",en:"One-off jobs, furniture assembly, shelf mounting, minor repairs and practical help around the home.",fr:"Petites missions, montage de meubles, pose d’étagères, réparations et aide à domicile.",sah:"Мебель хомуйуу, полка туруоруу, майда ремонт уонна дьиэҕэ көмө."}},
+ {icon:"✳",key:"other",tag:"CUSTOM REQUEST",title:{ru:"Другая задача",en:"Something else",fr:"Autre demande",sah:"Атын ыйытыы"},desc:{ru:"Опишите задачу своими словами. Если смогу — возьмусь; если нет — честно скажу и подскажу профильного специалиста.",en:"Describe it in your own words. If I can help, I will; otherwise, I’ll say so and suggest the right specialist.",fr:"Décrivez votre besoin. Si je peux aider, je le ferai ; sinon, je vous orienterai honnêtement.",sah:"Ыйытыыгытын суруй. Көмөлөһөр сатаммат буоллаҕына, ону этэн, сөптөөх специалисту сөпкө ырытам."}}
+];
+const dict={
+ru:{lang:"🌐 Русский ▾",navServices:"Услуги",navAbout:"Обо мне",navRequest:"Заявка",navCta:"Оставить заявку ↗",eyebrow:"YAKUTSK / SYSTEMS / PRACTICAL HELP",heroTitle:"От серверной<br>до <em>вашего дома.</em>",heroLead:"Системное администрирование, компьютерная помощь, GIS и бытовые задачи. Разберусь с техникой, сетью или домашней неисправностью — от настройки ПК до помощи по дому.",pill1:"IT / СИСТЕМНОЕ АДМИНИСТРИРОВАНИЕ",pill2:"GIS / КАРТОГРАФИЯ",pill3:"МАСТЕР НА ЧАС",heroCta:"Обсудить задачу ↗",heroMore:"Посмотреть направления",heroFoot1:"ИНЖЕНЕР МЕДТЕХНИКИ · ЯРОД",heroFoot2:"ЧАСТНЫЕ УСЛУГИ · ЯКУТСК",servicesKicker:"ЧЕМ МОГУ ПОМОЧЬ",servicesTitle:"Техническая и бытовая помощь",servicesNote:"Основное направление — системное администрирование. Но если задача выходит за рамки компьютеров, тоже можно обратиться: оценю объём работ и скажу, чем смогу помочь.",visualKicker:"ПОЛЕВАЯ РАБОТА / МАСТЕРСКАЯ",visualTitle:"От цифровой инфраструктуры до бытовой техники",visualNote:"Практичный подход: диагностика, понятный план и аккуратное выполнение в пределах компетенции.",feature1Kicker:"СЕТИ / ИНФРАСТРУКТУРА",feature1Title:"Сети и инфраструктура",feature1Text:"Локальные сети, подключение оборудования, Wi-Fi, рабочие станции и диагностика.",feature2Kicker:"РЕМОНТ / ПОМОЩЬ ПО ДОМУ",feature2Title:"Ремонт и помощь по дому",feature2Text:"Компьютеры, мелкий бытовой ремонт, розетки, светильники и помощь с домашней техникой.",profileKicker:"ТЕХНИЧЕСКИЙ ПРОФИЛЬ",profileStatus:"ИНЖЕНЕР МЕДИЦИНСКОЙ ТЕХНИКИ",profilePrivate:"НЕЗАВИСИМЫЕ ЧАСТНЫЕ УСЛУГИ",aboutKicker:"ОБО МНЕ",aboutTitle:"Инженерный подход без лишних слов",aboutText:"Моя основная работа — инженер медицинской техники в Якутском республиканском онкологическом диспансере (ЯРОД). В частном порядке отдельно от основной работы оказываю услуги системного администратора: настройка компьютеров, сетей, оборудования и программного обеспечения.",aboutText2:"Также готов рассматривать бытовые задачи в формате «мастер на час»: мелкий ремонт, установка и замена простых элементов, помощь с сантехникой и бытовой техникой — холодильниками, стиральными машинами и другим оборудованием. Сначала уточняю задачу и оцениваю, могу ли выполнить её безопасно и качественно.",disclaimer:"Частные услуги оказываются самостоятельно и не являются услугами ЯРОД. Не использую оборудование, ресурсы или рабочее время работодателя для частных заказов. Электромонтажные и сантехнические работы выполняю только в пределах своей квалификации; сложные и потенциально опасные работы могу рекомендовать передать профильному специалисту.",requestKicker:"ОСТАВИТЬ ЗАЯВКУ",requestTitle:"Опишите, что нужно сделать",requestNote:"Можно выбрать несколько направлений или отметить «Другая задача». Даже если не уверены, к какой категории относится проблема, просто опишите её.",directTitle:"Связь напрямую",directText:"Оставьте заявку через форму или напишите на почту. В сообщении достаточно кратко описать задачу и удобный способ связи.",directLocation:"МЕСТО РАБОТЫ / ЯКУТСК, РЕСПУБЛИКА САХА",directPrivacy:"Не отправляйте пароли, медицинские сведения, документы и другую конфиденциальную информацию.",formTitle:"Новая заявка",formSub:"Отметьте подходящие направления и расскажите о задаче.",chooseServices:"Направления помощи *",describe:"Что нужно сделать? *",yourName:"Ваше имя *",yourContact:"Как с вами связаться? *",privacy:"Контактные данные используются только для ответа на заявку. Не указывайте пароли и конфиденциальные сведения.",submit:"Отправить заявку ↗",footerLine:"Системное администрирование · GIS · Мастер на час",descPlaceholder:"Например: настроить Wi-Fi, заменить розетку или проверить стиральную машину...",namePlaceholder:"Как к вам обращаться?",contactPlaceholder:"Телефон, email или Telegram",sent:"Заявка отправляется. При первой отправке FormSubmit может прислать письмо подтверждения на адрес получателя — подтвердите его, чтобы включить доставку.",error:"Не удалось отправить заявку. Проверьте интернет или напишите напрямую на почту."},
+en:{lang:"🌐 English ▾",navServices:"Services",navAbout:"About",navRequest:"Request",navCta:"Send a request ↗",eyebrow:"YAKUTSK / SYSTEMS / PRACTICAL HELP",heroTitle:"From the server room<br>to <em>your home.</em>",heroLead:"System administration, computer support, GIS and practical household help. I can troubleshoot your devices, network or home issue — from PC setup to small repairs.",pill1:"IT / SYSTEM ADMIN",pill2:"GIS / MAPPING",pill3:"HANDYMAN",heroCta:"Discuss your task ↗",heroMore:"Explore services",heroFoot1:"MEDICAL EQUIPMENT ENGINEER · YAROD",heroFoot2:"INDEPENDENT SERVICES · YAKUTSK",servicesKicker:"WHAT I CAN HELP WITH",servicesTitle:"Technical & household help",servicesNote:"My core focus is system administration. You can also contact me about practical household tasks — I’ll assess the scope and tell you clearly what I can take on.",visualKicker:"FIELD / WORKSHOP",visualTitle:"From digital infrastructure to home appliances",visualNote:"A practical approach: diagnose the issue, explain the plan and work carefully within my competence.",feature1Kicker:"NETWORKS / INFRASTRUCTURE",feature1Title:"Networks & infrastructure",feature1Text:"Local networks, device connectivity, Wi-Fi, workstations and troubleshooting.",feature2Kicker:"REPAIR / HOME SUPPORT",feature2Title:"Repairs & home assistance",feature2Text:"Computers, minor household repairs, sockets, light fixtures and appliance support.",profileKicker:"TECHNICAL PROFILE",profileStatus:"MEDICAL EQUIPMENT ENGINEER",profilePrivate:"INDEPENDENT PRIVATE SERVICES",aboutKicker:"ABOUT ME",aboutTitle:"An engineering mindset, practical results",aboutText:"My primary job is as a medical equipment engineer at the Yakutsk Republican Oncology Dispensary (YAROD). Separately from that role, I provide independent system administration services: computer, network, equipment and software setup.",aboutText2:"I also consider handyman requests: minor repairs, fitting or replacing simple fixtures, basic plumbing assistance, and help with appliances such as refrigerators and washing machines. I clarify the task first and assess whether I can complete it safely and properly.",disclaimer:"Private services are independent and are not provided on behalf of YAROD. I do not use my employer’s equipment, resources or working time for private jobs. Electrical and plumbing tasks are limited to my competence; complex or potentially hazardous work may need a qualified specialist.",requestKicker:"MAKE A REQUEST",requestTitle:"Tell me what needs doing",requestNote:"Choose one or more categories or select “Something else”. If you are unsure where your issue fits, simply describe it.",directTitle:"Direct contact",directText:"Use the form or email me directly. A short description of the task and your preferred contact method is enough.",directLocation:"LOCATION / YAKUTSK, REPUBLIC OF SAKHA",directPrivacy:"Do not send passwords, medical information, documents or other confidential data.",formTitle:"New request",formSub:"Select the relevant categories and describe the task.",chooseServices:"Areas of help *",describe:"What do you need done? *",yourName:"Your name *",yourContact:"How can I contact you? *",privacy:"Your contact details are used only to respond to your request. Do not include passwords or confidential information.",submit:"Send request ↗",footerLine:"System administration · GIS · Handyman",descPlaceholder:"For example: set up Wi-Fi, replace a socket or check a washing machine...",namePlaceholder:"Your name",contactPlaceholder:"Phone, email or Telegram",sent:"Your request is being sent. On the first submission, FormSubmit may email the recipient address for activation — confirm it to enable delivery.",error:"The request could not be sent. Check your connection or email me directly."},
+fr:{lang:"🌐 Français ▾",navServices:"Services",navAbout:"À propos",navRequest:"Demande",navCta:"Envoyer une demande ↗",eyebrow:"IAKOUTSK / SYSTÈMES / AIDE PRATIQUE",heroTitle:"De la salle serveur<br>à <em>votre maison.</em>",heroLead:"Administration système, assistance informatique, SIG et aide pratique à domicile. Je peux intervenir sur vos appareils, votre réseau ou de petits problèmes domestiques.",pill1:"IT / ADMINISTRATION",pill2:"SIG / CARTOGRAPHIE",pill3:"PETITS TRAVAUX",heroCta:"Décrire votre besoin ↗",heroMore:"Voir les services",heroFoot1:"INGÉNIEUR EN ÉQUIPEMENTS MÉDICAUX · YAROD",heroFoot2:"SERVICES INDÉPENDANTS · IAKOUTSK",servicesKicker:"COMMENT JE PEUX AIDER",servicesTitle:"Assistance technique et domestique",servicesNote:"Mon domaine principal est l’administration système. Vous pouvez aussi me contacter pour des petits travaux domestiques ; j’évaluerai la demande et mes possibilités.",visualKicker:"TERRAIN / ATELIER",visualTitle:"De l’infrastructure numérique aux appareils domestiques",visualNote:"Une méthode pratique : diagnostic, explication et intervention soigneuse dans les limites de mes compétences.",feature1Kicker:"RÉSEAUX / INFRASTRUCTURE",feature1Title:"Réseaux et infrastructure",feature1Text:"Réseaux locaux, connexion des équipements, Wi-Fi, postes de travail et diagnostic.",feature2Kicker:"RÉPARATION / MAISON",feature2Title:"Réparation et aide à domicile",feature2Text:"Ordinateurs, petits travaux, prises, luminaires et assistance aux appareils ménagers.",profileKicker:"PROFIL TECHNIQUE",profileStatus:"INGÉNIEUR EN ÉQUIPEMENTS MÉDICAUX",profilePrivate:"SERVICES PRIVÉS INDÉPENDANTS",aboutKicker:"À PROPOS",aboutTitle:"Une approche d’ingénieur, des solutions concrètes",aboutText:"Mon emploi principal est ingénieur en équipements médicaux au dispensaire oncologique républicain de Iakoutsk (YAROD). Indépendamment de cet emploi, je propose des services d’administration système : configuration d’ordinateurs, de réseaux, d’équipements et de logiciels.",aboutText2:"J’étudie également les demandes de petits travaux : réparations mineures, installation ou remplacement d’éléments simples, aide de base en plomberie et assistance pour les appareils comme les réfrigérateurs et lave-linge. J’évalue d’abord si l’intervention peut être réalisée correctement et en sécurité.",disclaimer:"Les prestations privées sont indépendantes et ne sont pas fournies au nom de YAROD. Je n’utilise pas les équipements, ressources ou horaires de mon employeur pour ces prestations. Les travaux électriques et de plomberie restent dans les limites de mes compétences ; les interventions complexes ou dangereuses peuvent nécessiter un spécialiste qualifié.",requestKicker:"FAIRE UNE DEMANDE",requestTitle:"Décrivez ce qu’il faut faire",requestNote:"Choisissez une ou plusieurs catégories ou sélectionnez « Autre demande ». En cas de doute, décrivez simplement le problème.",directTitle:"Contact direct",directText:"Utilisez le formulaire ou écrivez-moi. Une brève description et un moyen de contact suffisent.",directLocation:"LIEU / IAKOUTSK, RÉPUBLIQUE DE SAKHA",directPrivacy:"N’envoyez pas de mots de passe, données médicales, documents ou autres informations confidentielles.",formTitle:"Nouvelle demande",formSub:"Sélectionnez les catégories et décrivez votre besoin.",chooseServices:"Domaines d’aide *",describe:"Que faut-il faire ? *",yourName:"Votre nom *",yourContact:"Comment vous contacter ? *",privacy:"Vos coordonnées sont utilisées uniquement pour répondre à votre demande. N’indiquez aucun mot de passe ni donnée confidentielle.",submit:"Envoyer la demande ↗",footerLine:"Administration système · SIG · Petits travaux",descPlaceholder:"Exemple : configurer le Wi-Fi, remplacer une prise ou vérifier un lave-linge...",namePlaceholder:"Votre nom",contactPlaceholder:"Téléphone, e-mail ou Telegram",sent:"Votre demande est en cours d’envoi. Lors du premier envoi, FormSubmit peut demander une confirmation par e-mail pour activer la réception.",error:"Impossible d’envoyer la demande. Vérifiez la connexion ou écrivez-moi directement."},
+sah:{lang:"🌐 Саха тыла ▾",navServices:"Услуулар",navAbout:"Мин туһум",navRequest:"Ыйытыы",navCta:"Ыйытыы ыытарга ↗",eyebrow:"ДЬОКУУСКАЙ / IT / КӨМӨ",heroTitle:"Сервернайтан<br><em>эһиги дьиэҕитигэр.</em>",heroLead:"Системнай администрирование, компьютер көмөтө, GIS уонна дьиэҕэ майда үлэлэр. Компьютер, ситим эбэтэр бытовой техника быраабылатыгар көмөлөһөбүн.",pill1:"IT / СИСТЕМНАЙ АДМИНИСТРАТОР",pill2:"GIS / КАРТОГРАФИЯ",pill3:"МАСТЕР НА ЧАС",heroCta:"Ыйытыыны биэр ↗",heroMore:"Услуулар көр",heroFoot1:"МЕДИЦИНСКЭЙ ТЕХНИКАНЫҤ ИНЖЕНЕРЭ · ЯРОД",heroFoot2:"ТУҺПА УСЛУУ · ДЬОКУУСКАЙ",servicesKicker:"ТУГУНАН КӨМӨЛӨҺӨБҮН",servicesTitle:"IT уонна дьиэҕэ көмө",servicesNote:"Мин сүрүн үлэм — системнай администрирование. Ол эрээри дьиэҕэ майда үлэлэргэ эмиэ ыйытыы ыытыаххытын сөп. Үлэни көрөн, тугу оҥорорум сөптөөҕүн этэбин.",visualKicker:"СИТИМ / МАСТЕРСКАЙ",visualTitle:"Цифровой ситимтэн бытовой техникаҕа диэри",visualNote:"Быраабыланы булуу, үлэни быһаарыы уонна кыахпын кытта сөп түбэһэрдик оҥоруу.",feature1Kicker:"СИТИМ / ИНФРАСТРУКТУРА",feature1Title:"Ситим уонна инфраструктура",feature1Text:"Локальнай ситим, Wi-Fi, компьютердар уонна төхөөрөмжөнү холбонуу.",feature2Kicker:"РЕМОНТ / ДЬИЭҔЭ КӨМӨ",feature2Title:"Ремонт уонна дьиэҕэ көмө",feature2Text:"Компьютер, майда ремонт, розетка, светильник уонна бытовой техника.",profileKicker:"ТЕХНИЧЕСКЭЙ ПРОФИЛЬ",profileStatus:"МЕДИЦИНСКЭЙ ТЕХНИКАНЫҤ ИНЖЕНЕРЭ",profilePrivate:"ТУҺПА ЧАСТНАЙ УСЛУУЛАР",aboutKicker:"МИН ТУҺУМ",aboutTitle:"Инженер быһыытынан практическай көмө",aboutText:"Мин сүрүн үлэм — Якутскай республикатааҕы онкологическай диспансерга (ЯРОД) медицинскэй техниканы инженерынан үлэлии сылдьабын. Бу үлэттэн туспа системнай администратор услууларын биэрэбин: компьютер, ситим, төхөөрөмжө уонна программаны настройкалааһын.",aboutText2:"Дьиэҕэ эмиэ майда үлэлэри ылыахпын сөп: ремонт, розетка уонна светильник уларытыы, сантехникаҕа көмө, холодильник уонна стиральнай машина быраабылатыгар көрүү. Бастатан туран сорудаҕы көрөбүн, кыахпын уонна куттал суох буоларын быһаарабын.",disclaimer:"Частнай услуулар ЯРОД аатынан оҥоһуллубаттар, туспа үлэ буолаллар. Работодатель оборудование, ресурс уонна үлэ кэмин туһамматым. Электричество уонна сантехника үлэлэрин кыахпын иһигэр эрэ оҥоробун; улахан эбэтэр кутталлаах үлэлэргэ специалист наада буолуон сөп.",requestKicker:"ЫЙЫТЫЫ ЫЫТ",requestTitle:"Тугу оҥорор наада буоларын суруй",requestNote:"Биир эбэтэр элбэх услуутун тал. Ханнык категорияҕа киирэрин билбэтэххитинэ, быраабыланы суруйуҥ.",directTitle:"Туһанар холбоһуу",directText:"Формаҕа суруйуҥ эбэтэр почтаҕа суруйуҥ. Сорудаҕы уонна холбоһор суолгутун суруйуу буолар.",directLocation:"СИРЭ / ДЬОКУУСКАЙ, САХА ӨРӨСПҮҮБҮЛҮКЭТЭ",directPrivacy:"Пароль, медицинскэй информация, докумуон эбэтэр тус боппуруос информациятын ыыппаҥ.",formTitle:"Саҥа ыйытыы",formSub:"Сөп түбэһэр услууларынан тал уонна сорудаҕы суруй.",chooseServices:"Көмө көрүҥнэрэ *",describe:"Тугу оҥорор наада? *",yourName:"Аатыҥ *",yourContact:"Ханнык суолунан холбоһуохха? *",privacy:"Биэрбит холбоһуу дааннайдары ыйытыыгытын хоруйдуурга эрэ туһанабыт. Пароль уонна тус информацияны суруйума.",submit:"Ыйытыыны ыытарга ↗",footerLine:"Системнай администрирование · GIS · Мастер на час",descPlaceholder:"Холобур: Wi-Fi настройкалааһын, розетка уларытыы эбэтэр стиральнай машинаны көрүү...",namePlaceholder:"Аатыҥ",contactPlaceholder:"Телефон, email эбэтэр Telegram",sent:"Ыйытыы ыытылла турар. Бастакы ыытыы кэннэ FormSubmit почтаҕа подтверждение ыытар буолуон сөп — ону бигэргэт.",error:"Ыйытыыны ыытар сатаммата. Интернет холбонуугун көр эбэтэр почтаҕа суруй."}
+};
+let lang=localStorage.getItem("nullforge-lang")||"ru";
+if(!dict[lang])lang="ru";
+function renderServices(){
+ const cards=document.getElementById("serviceCards"),checks=document.getElementById("serviceChecks");
+ cards.innerHTML="";checks.innerHTML="";
+ serviceData.forEach((s,i)=>{
+  const card=document.createElement("article");card.className="card";
+  card.innerHTML=`<div class="card-top"><div class="card-icon">${s.icon}</div><span class="card-index">0${i+1} / 0${serviceData.length}</span></div><h3>${s.title[lang]}</h3><p>${s.desc[lang]}</p><span class="card-tag">${s.tag}</span>`;
+  cards.appendChild(card);
+  const label=document.createElement("label");label.className="check";
+  label.innerHTML=`<input type="checkbox" value="${s.title[lang]}"><span>${s.title[lang]}</span>`;
+  checks.appendChild(label);
+ });
+}
+function applyLang(){
+ const d=dict[lang];document.documentElement.lang=lang==="sah"?"sah":lang;
+ document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(d[k])el.textContent=d[k]});
+ document.querySelectorAll("[data-html]").forEach(el=>{const k=el.dataset.html;if(d[k])el.innerHTML=d[k]});
+ document.querySelectorAll("[data-placeholder]").forEach(el=>{const k=el.dataset.placeholder;if(d[k])el.placeholder=d[k]});
+ document.getElementById("langBtn").textContent=d.lang;
+ renderServices();
+}
+document.getElementById("langBtn").addEventListener("click",()=>{
+ const m=document.getElementById("langMenu");m.classList.toggle("open");
+ document.getElementById("langBtn").setAttribute("aria-expanded",m.classList.contains("open"));
+});
+function chooseLanguage(next){
+ lang=next;localStorage.setItem("nullforge-lang",lang);
+ document.getElementById("langMenu").classList.remove("open");
+ document.getElementById("welcome").classList.add("hidden");applyLang();
+}
+document.querySelectorAll(".lang-option,.welcome-option").forEach(b=>b.addEventListener("click",()=>chooseLanguage(b.dataset.lang)));
+document.addEventListener("click",e=>{if(!e.target.closest(".lang-wrap")){document.getElementById("langMenu").classList.remove("open");document.getElementById("langBtn").setAttribute("aria-expanded","false")}});
+document.getElementById("year").textContent=new Date().getFullYear();
+const form=document.getElementById("requestForm"),statusBox=document.getElementById("formStatus");
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const selected=[...document.querySelectorAll("#serviceChecks input:checked")].map(x=>x.value);
+ if(!selected.length){statusBox.className="status show error";statusBox.textContent=dict[lang].error+" — "+dict[lang].chooseServices;return}
+ document.getElementById("selectedServices").value=selected.join(", ");
+ const btn=form.querySelector("button[type=submit]");btn.disabled=true;
+ try{
+  const response=await fetch(form.action,{method:"POST",body:new FormData(form),headers:{"Accept":"application/json"}});
+  if(response.ok){statusBox.className="status show info";statusBox.textContent=dict[lang].sent;form.reset();}
+  else throw new Error("send failed");
+ }catch(err){statusBox.className="status show error";statusBox.textContent=dict[lang].error;}
+ finally{btn.disabled=false}
+});
+applyLang();
+if(!localStorage.getItem("nullforge-lang"))document.getElementById("welcome").classList.remove("hidden");
+else document.getElementById("welcome").classList.add("hidden");
+</script>
+</body></html>
